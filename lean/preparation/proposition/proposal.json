@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that for every integer $r\\ge 1$",
+      "id": "positive-exponent",
+      "lean_fragment": "∀ (r : ℕ), 1 ≤ r → ∀ b : ℕ → ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m=2^r$ with $r\\ge 1$, let $b_m:\\mathbb N_0\\to\\mathbb Z$ be the dual indicator sequence with $b_m(0)=0$ and $b_m(1)=1$.",
+      "id": "integer-sequence-and-seeds",
+      "lean_fragment": "def dingDualIndicatorRecurrence (r : ℕ) (b : ℕ → ℤ) : Prop :=\n  b 0 = 0 ∧ b 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\in\\mathbb N_0$ it satisfies\n$$\nb_m(2n)=b_m(n),\\qquad b_m(2n+1)=b_m(n)+b_m\\!\\left(n+\\mathbf 1_{m\\mid b_m(n)}\\right).\n$$\nThe indicator $\\mathbf 1_{m\\mid b_m(n)}$ equals $1$ when $m$ divides $b_m(n)$ and $0$ otherwise.",
+      "id": "recurrence-and-indicator",
+      "lean_fragment": "∀ n : ℕ,\n    b (2 * n) = b n ∧\n      b (2 * n + 1) = b n + b (n + (if (2 : ℤ) ^ r ∣ b n then 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Regard each subsequence as rational-valued. The full two-kernel from Definition One is\n$$\nK_2(b_m)=\\left\\{\\bigl(b_m(2^e n+j)\\bigr)_{n\\ge 0}: e\\ge 0,\\ 0\\le j<2^e\\right\\}.\n$$\nHere $e$ and $j$ range over nonnegative integers.",
+      "id": "full-binary-kernel",
+      "lean_fragment": "def dingDualIndicatorKernelSpan (b : ℕ → ℤ) : Submodule ℚ (ℕ → ℚ) :=\n  Submodule.span ℚ (Set.range (fun ea : (Σ e : ℕ, Fin (2 ^ e)) =>\n    fun n : ℕ => (b (2 ^ ea.1 * n + ea.2.val) : ℚ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rational span of the full two-kernel of $b_{2^r}$ is finite-dimensional with\n$$\n\\dim_{\\mathbb Q}\\!\\left(\\operatorname{span}_{\\mathbb Q} K_2(b_{2^r})\\right)=r^2+3r+3.\n$$",
+      "id": "finite-rational-rank",
+      "lean_fragment": "Module.Finite ℚ (dingDualIndicatorKernelSpan b) ∧\n      Module.finrank ℚ (dingDualIndicatorKernelSpan b) = r ^ 2 + 3 * r + 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-66184ee6d8c1b544af2be43c00d3255913ca94fc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies both seeds and both recurrence rules, takes the rational span of subsequences from every binary depth and offset, and asks for finite dimension and the exact quadratic value at every positive exponent.",
+      "credit": "Yubo Ding posed Question Four and proved the rank for modulus two in Lemma Ten. The preprint also reports the next two ranks. Trureturing supplied the cited formal proof of the uniform law.",
+      "motivation": "The first three power-of-two moduli have ranks seven, thirteen and twenty-one. The question asks how the number of linearly independent binary kernel subsequences grows with the modulus exponent.",
+      "statement": "Prove or disprove that for every integer $r\\ge 1$, the rational span of the full two-kernel of $b_{2^r}$ is finite-dimensional with\n$$\n\\dim_{\\mathbb Q}\\!\\left(\\operatorname{span}_{\\mathbb Q} K_2(b_{2^r})\\right)=r^2+3r+3.\n$$",
+      "title": "The quadratic two-kernel rank law for Ding’s dual indicator sequence"
+    },
+    "zh": {
+      "contribution": "冻结命题保留两个初值和奇偶递推，取任意二进制层级和偏移所得子序列的有理线性张成空间，并要求对每个正整数指数证明其有限维及指定的二次秩等式，或否证这一全称命题。",
+      "credit": "Yubo Ding 在第四问提出统一的秩公式，在引理十证明模数为二时的秩，预印本也报告了后两个数值。Trureturing 提供了所引的全指数形式化证明。",
+      "motivation": "模数为二、四和八时，完整二核的有理秩分别为七、十三和二十一。原问考察模数的指数增长时，线性独立的二核子序列最多有多少条。",
+      "statement": "证明或否证：对每个整数 $r\\ge 1$，$b_{2^r}$ 的完整二核的有理线性张成空间是有限维的，且\n$$\n\\dim_{\\mathbb Q}\\!\\left(\\operatorname{span}_{\\mathbb Q} K_2(b_{2^r})\\right)=r^2+3r+3.\n$$",
+      "title": "Ding 对偶指标序列的二核二次秩公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-080210-A4AF-DingDualIndicatorQuadraticTwoKernelRank",
+  "review_scope": {
+    "boundary_cases": "The smallest exponent is one. At recurrence index zero the formulas follow from the seeds and divisibility of zero. Depth zero gives the original sequence at its only offset, zero.",
+    "correspondence": {
+      "conclusion": "For each admissible exponent and sequence, the rational span is finite dimensional and its dimension is the square of the exponent plus three times the exponent plus three.",
+      "correspondence": "The recurrence and span definitions preserve the seeds, divisibility polarity, index ranges and scalar field. The finite module predicate and the dimension equality capture the source’s rank law.",
+      "definitions": "Definition One gives the full kernel and the rational rank. The frozen target forms the range of all binary kernel subsequences in the rational sequence space and takes its linear span.",
+      "hypotheses": "The modulus is two to a positive integer exponent. The sequence has integer values, two fixed seeds and both parity rules with the divisibility controlled shift.",
+      "reviewer": "site-review-IUq9csGKeMTLx5vnnjv04-NXkp7ADVleek8igqpK4fs",
+      "scope": "The registered assertion covers the entire all-exponent rank question. The original text supplies the non-power moduli and growth properties as context.",
+      "source_statement": "Yubo Ding’s first arXiv version asks in Section Thirteen, Question Four, whether the full binary kernel of the dual indicator family has the specified quadratic rank at every positive modulus exponent."
+    },
+    "dependencies": "The frozen definitions use Mathlib. Question Four supplies the recurrence and the law, Definition One supplies the kernel and rank, and the saved prior-solution reference identifies the fixed Trureturing theorem.",
+    "domains": "The exponent, recurrence indices and kernel depths are natural numbers. The offset is a bounded natural number at its depth, recurrence values are integers and the kernel span is over the rationals.",
+    "nonvacuity": "The existing upstream cast recurrence theorem supplies an integer sequence at each exponent, and its uniqueness theorem identifies every admissible sequence with that construction.",
+    "preparer": "site-publication-66184ee6d8c1b544af2be43c00d3255913ca94fc",
+    "reviewer": "site-review-IUq9csGKeMTLx5vnnjv04-NXkp7ADVleek8igqpK4fs",
+    "source_sha256": "94d4a8d2011eee84c84e58933d9a97250d4c7990abb94c16c0627127d0d7545f",
+    "target_digest": "ce7ff6f2ff5ac72e20023b6f83353013bd60616cf913d80fa9eb3d14ce98cf81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yubo Ding"
+    ],
+    "locator": "Section Thirteen, Question Four, page forty-two, with the rank defined in Definition One on page four.",
+    "path": "README.md",
+    "prior_credit": "Yubo Ding posed the rank law and reported the first three ranks. Trureturing proved the law for every positive exponent.",
+    "revision": "66184ee6d8c1b544af2be43c00d3255913ca94fc",
+    "sha256": "94d4a8d2011eee84c84e58933d9a97250d4c7990abb94c16c0627127d0d7545f"
+  },
+  "source_digest": "94d4a8d2011eee84c84e58933d9a97250d4c7990abb94c16c0627127d0d7545f",
+  "sources": {
+    "README.md": {
+      "sha256": "94d4a8d2011eee84c84e58933d9a97250d4c7990abb94c16c0627127d0d7545f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef dingDualIndicatorRecurrence (r : ℕ) (b : ℕ → ℤ) : Prop :=\n  b 0 = 0 ∧ b 1 = 1 ∧ ∀ n : ℕ,\n    b (2 * n) = b n ∧\n      b (2 * n + 1) = b n + b (n + (if (2 : ℤ) ^ r ∣ b n then 1 else 0))\n\ndef dingDualIndicatorKernelSpan (b : ℕ → ℤ) : Submodule ℚ (ℕ → ℚ) :=\n  Submodule.span ℚ (Set.range (fun ea : (Σ e : ℕ, Fin (2 ^ e)) =>\n    fun n : ℕ => (b (2 ^ ea.1 * n + ea.2.val) : ℚ)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ), 1 ≤ r → ∀ b : ℕ → ℤ, dingDualIndicatorRecurrence r b →\n    Module.Finite ℚ (dingDualIndicatorKernelSpan b) ∧\n      Module.finrank ℚ (dingDualIndicatorKernelSpan b) = r ^ 2 + 3 * r + 3\n",
+    "state": "preparing",
+    "target_digest": "ce7ff6f2ff5ac72e20023b6f83353013bd60616cf913d80fa9eb3d14ce98cf81"
+  },
+  "target_id": "proposition"
+}

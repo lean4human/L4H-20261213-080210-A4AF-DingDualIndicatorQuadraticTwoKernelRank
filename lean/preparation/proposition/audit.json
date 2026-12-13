@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent one is included, with the predicted rank seven. Exponent zero falls outside the author’s range.",
+      "clause": "positive-exponent",
+      "conclusion": "Lean registers the positive assertion for the source’s prove-or-disprove question, so the complete universally quantified law is the proposition at issue.",
+      "definitions": "The modulus is two to the chosen exponent. The base of the kernel stays two throughout the family.",
+      "dependencies": "The quantifier comes from Question Four. The definitions of the recurrence and kernel specify the object at each exponent.",
+      "hypotheses": "The lower bound on the exponent ensures that the modulus is at least two. The sequence must obey the registered recurrence at that modulus.",
+      "nonvacuity": "The upstream integer recurrence construction gives an admissible sequence for every exponent in this range.",
+      "quantifiers": "The source asks about every positive integer exponent. Lean quantifies over all natural exponents and imposes a lower bound of one.",
+      "scope_and_credit": "Yubo Ding posed the all-exponent question in the first arXiv version. Trureturing supplied the recorded proof of the positive direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seeds specify the two smallest indices and make the even and odd equations at index zero consistent.",
+      "clause": "integer-sequence-and-seeds",
+      "conclusion": "The exact rational rank is asserted for the sequence with these seeds, whose values are viewed as rational numbers only for the span.",
+      "definitions": "The two seeds specify zero at index zero and one at index one. The natural indices in Lean implement the source’s nonnegative indices.",
+      "dependencies": "Question Four specifies the seeds and recurrence. The same upstream module establishes existence and uniqueness for this integer formulation.",
+      "hypotheses": "Both seed equalities appear as separate conjuncts in the antecedent and coexist with the even and odd recurrence rules.",
+      "nonvacuity": "The upstream theorem constructs an integer-valued solution by casting the natural-valued sequence and proves that the seeds and recurrence fix it uniquely.",
+      "quantifiers": "At each permitted exponent the proposition quantifies over every integer-valued sequence indexed by the nonnegative integers that satisfies the defining conditions.",
+      "scope_and_credit": "The sequence definition comes from Ding’s Question Four. The existence and uniqueness certificates describe the correspondence with Trureturing’s formal sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input index zero the even rule repeats the zero seed. The odd rule gives the one seed because the modulus divides zero and the shift is one.",
+      "clause": "recurrence-and-indicator",
+      "conclusion": "The recurrence selects the dual indicator family whose full rational binary kernel is the subject of the rank assertion.",
+      "definitions": "The even term copies the term at the original index. The odd term adds the term at the shifted index, shifting by one exactly when the modulus divides the original term.",
+      "dependencies": "Question Four states the divisibility form. The mod two special case agrees with the parity switch in equation eleven dot two for positive indices.",
+      "hypotheses": "The divisibility test is taken in the integers with the modulus as divisor. The indicator is a natural index increment equal to one or zero.",
+      "nonvacuity": "The pinned cast recurrence theorem supplies the two equalities for the constructed sequence at every natural index, including zero.",
+      "quantifiers": "For each admissible sequence the two equalities hold at every nonnegative integer index.",
+      "scope_and_credit": "Ding’s divisibility polarity is kept in the frozen recurrence. The fixed Trureturing declaration addresses the dual indicator sequence appearing in this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth zero admits exactly offset zero and therefore includes the original sequence. Every depth includes its largest permitted offset.",
+      "clause": "full-binary-kernel",
+      "conclusion": "The target forms the rational linear span of all binary-kernel subsequences as a space of rational-valued sequences.",
+      "definitions": "For each selected depth and offset the generator sends an index to the sequence value at that power of two times the index plus the offset, cast to the rationals.",
+      "dependencies": "Definition One, equation two dot one and its second item, gives the kernel and its rational linear span. The frozen generator uses the specialization to base two.",
+      "hypotheses": "The generator set is formed from the same sequence that satisfies the integer recurrence. Rational scalars enter when forming its linear span.",
+      "nonvacuity": "Depth zero gives an actual generator for any admissible sequence, and its value at index one is the one seed.",
+      "quantifiers": "The dependent index ranges over every natural depth and every offset strictly below two to that depth, with each subsequence evaluated at every natural index.",
+      "scope_and_credit": "The full binary kernel is the source’s rank object. The fixed prior solution uses the same range of depths and offsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomial gives seven, thirteen and twenty-one at exponents one, two and three, in agreement with the values reported in Question Four.",
+      "clause": "finite-rational-rank",
+      "conclusion": "The assertion requires a finite dimensional span whose dimension equals the square of the exponent plus three times the exponent plus three.",
+      "definitions": "Rank is the dimension over the rationals of the span of the full binary kernel. Over the rational field, the Lean finite module predicate expresses finite dimensionality.",
+      "dependencies": "Ding’s Definition One interprets the rank, and Question Four supplies the polynomial. The fixed prior solution proves the finite and exact dimension conjuncts together.",
+      "hypotheses": "The rank law uses the full generator span of the dual indicator recurrence with the given seeds. The positive exponent is the only restriction on the modulus parameter.",
+      "nonvacuity": "The pinned existence and uniqueness results make the rank assertion about the actual sequence at every positive exponent.",
+      "quantifiers": "Both finite dimensionality and the exact equality hold at every positive exponent for its admissible integer recurrence sequence.",
+      "scope_and_credit": "Ding posed the uniform equality and proved the first case in Lemma Ten. Trureturing’s cited declaration proves the uniform positive assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53da33c9d4be0823e1482c135d173dcffa669ba2772d7d846866f5abc41f5de2",
+  "repository": "lean4human/L4H-20261213-080210-A4AF-DingDualIndicatorQuadraticTwoKernelRank",
+  "reviewer_operation": "site-review-IUq9csGKeMTLx5vnnjv04-NXkp7ADVleek8igqpK4fs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full question in Ding’s Section Thirteen and the kernel and rank definitions in Section Two account for the positive exponent range, both seeds, both parity rules, the divisibility controlled shift, every binary kernel subsequence and the exact finite rational dimension. The frozen English manuscript and both decoded publication languages agree with those obligations, and the Lean target states the same positive assertion. The non-power moduli and the first three reported ranks serve as context for the all-exponent question.",
+  "source_digest": "94d4a8d2011eee84c84e58933d9a97250d4c7990abb94c16c0627127d0d7545f",
+  "target_id": "proposition"
+}

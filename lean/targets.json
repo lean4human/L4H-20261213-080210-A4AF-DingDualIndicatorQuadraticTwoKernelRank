@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-080210-A4AF-DingDualIndicatorQuadraticTwoKernelRank",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ce7ff6f2ff5ac72e20023b6f83353013bd60616cf913d80fa9eb3d14ce98cf81",
+      "source": {
+        "revision": "66184ee6d8c1b544af2be43c00d3255913ca94fc",
+        "path": "README.md",
+        "sha256": "94d4a8d2011eee84c84e58933d9a97250d4c7990abb94c16c0627127d0d7545f",
+        "authors": [
+          "Yubo Ding"
+        ],
+        "locator": "Section Thirteen, Question Four, page forty-two, with the rank defined in Definition One on page four.",
+        "prior_credit": "Yubo Ding posed the rank law and reported the first three ranks. Trureturing proved the law for every positive exponent."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every integer $r\\ge 1$, the rational span of the full two-kernel of $b_{2^r}$ is finite-dimensional with\n$$\n\\dim_{\\mathbb Q}\\!\\left(\\operatorname{span}_{\\mathbb Q} K_2(b_{2^r})\\right)=r^2+3r+3.\n$$",
+          "title": "The quadratic two-kernel rank law for Ding’s dual indicator sequence",
+          "value": "The formula counts the independent subsequences obtained by reading arbitrary binary suffixes and describes how that count grows with the modulus exponent."
+        },
+        "zh": {
+          "statement": "证明或否证：对每个整数 $r\\ge 1$，$b_{2^r}$ 的完整二核的有理线性张成空间是有限维的，且\n$$\n\\dim_{\\mathbb Q}\\!\\left(\\operatorname{span}_{\\mathbb Q} K_2(b_{2^r})\\right)=r^2+3r+3.\n$$",
+          "title": "Ding 对偶指标序列的二核二次秩公式",
+          "value": "该公式给出由任意二进制后缀抽取的子序列中线性独立的最大个数，并刻画这个数如何随模数的指数增长。"
+        }
+      }
+    }
+  }
 }

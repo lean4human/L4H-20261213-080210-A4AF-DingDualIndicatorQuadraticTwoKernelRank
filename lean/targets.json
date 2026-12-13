@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ce7ff6f2ff5ac72e20023b6f83353013bd60616cf913d80fa9eb3d14ce98cf81",
-      "source": {
-        "revision": "66184ee6d8c1b544af2be43c00d3255913ca94fc",
-        "path": "README.md",
-        "sha256": "94d4a8d2011eee84c84e58933d9a97250d4c7990abb94c16c0627127d0d7545f",
-        "authors": [
-          "Yubo Ding"
-        ],
-        "locator": "Section Thirteen, Question Four, page forty-two, with the rank defined in Definition One on page four.",
-        "prior_credit": "Yubo Ding posed the rank law and reported the first three ranks. Trureturing proved the law for every positive exponent."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that for every integer $r\\ge 1$, the rational span of the full two-kernel of $b_{2^r}$ is finite-dimensional with\n$$\n\\dim_{\\mathbb Q}\\!\\left(\\operatorname{span}_{\\mathbb Q} K_2(b_{2^r})\\right)=r^2+3r+3.\n$$",
@@ -35,7 +23,43 @@
           "title": "Ding 对偶指标序列的二核二次秩公式",
           "value": "该公式给出由任意二进制后缀抽取的子序列中线性独立的最大个数，并刻画这个数如何随模数的指数增长。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The smallest exponent is one. At recurrence index zero the formulas follow from the seeds and divisibility of zero. Depth zero gives the original sequence at its only offset, zero.",
+        "correspondence": {
+          "conclusion": "For each admissible exponent and sequence, the rational span is finite dimensional and its dimension is the square of the exponent plus three times the exponent plus three.",
+          "correspondence": "The recurrence and span definitions preserve the seeds, divisibility polarity, index ranges and scalar field. The finite module predicate and the dimension equality capture the source’s rank law.",
+          "definitions": "Definition One gives the full kernel and the rational rank. The frozen target forms the range of all binary kernel subsequences in the rational sequence space and takes its linear span.",
+          "hypotheses": "The modulus is two to a positive integer exponent. The sequence has integer values, two fixed seeds and both parity rules with the divisibility controlled shift.",
+          "reviewer": "site-review-IUq9csGKeMTLx5vnnjv04-NXkp7ADVleek8igqpK4fs",
+          "scope": "The registered assertion covers the entire all-exponent rank question. The original text supplies the non-power moduli and growth properties as context.",
+          "source_statement": "Yubo Ding’s first arXiv version asks in Section Thirteen, Question Four, whether the full binary kernel of the dual indicator family has the specified quadratic rank at every positive modulus exponent."
+        },
+        "dependencies": "The frozen definitions use Mathlib. Question Four supplies the recurrence and the law, Definition One supplies the kernel and rank, and the saved prior-solution reference identifies the fixed Trureturing theorem.",
+        "domains": "The exponent, recurrence indices and kernel depths are natural numbers. The offset is a bounded natural number at its depth, recurrence values are integers and the kernel span is over the rationals.",
+        "evidence": {
+          "audit_sha256": "1c262cebab7a0d46ff2703f9a7c30b5deb8de3bc2dcbf03098b4e8e73f537542",
+          "owner_pull_request": 1,
+          "proposal_sha256": "53da33c9d4be0823e1482c135d173dcffa669ba2772d7d846866f5abc41f5de2"
+        },
+        "nonvacuity": "The existing upstream cast recurrence theorem supplies an integer sequence at each exponent, and its uniqueness theorem identifies every admissible sequence with that construction.",
+        "preparer": "site-publication-66184ee6d8c1b544af2be43c00d3255913ca94fc",
+        "reviewer": "site-review-IUq9csGKeMTLx5vnnjv04-NXkp7ADVleek8igqpK4fs",
+        "source_sha256": "94d4a8d2011eee84c84e58933d9a97250d4c7990abb94c16c0627127d0d7545f",
+        "target_digest": "ce7ff6f2ff5ac72e20023b6f83353013bd60616cf913d80fa9eb3d14ce98cf81"
+      },
+      "source": {
+        "authors": [
+          "Yubo Ding"
+        ],
+        "locator": "Section Thirteen, Question Four, page forty-two, with the rank defined in Definition One on page four.",
+        "path": "README.md",
+        "prior_credit": "Yubo Ding posed the rank law and reported the first three ranks. Trureturing proved the law for every positive exponent.",
+        "revision": "66184ee6d8c1b544af2be43c00d3255913ca94fc",
+        "sha256": "94d4a8d2011eee84c84e58933d9a97250d4c7990abb94c16c0627127d0d7545f"
+      },
+      "state": "ready",
+      "target_digest": "ce7ff6f2ff5ac72e20023b6f83353013bd60616cf913d80fa9eb3d14ce98cf81"
     }
   }
 }
